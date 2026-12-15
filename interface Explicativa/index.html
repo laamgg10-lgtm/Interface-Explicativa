@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lamgg · Diseñadora gráfica</title>
+
+  <!-- Fuente: Pathway Gothic One (alternativa web a Gill Sans MT Condensed) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pathway+Gothic+One&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+  <style>
+    :root {
+      /* Paleta de Lamgg */
+      --crema: #f3eee7;
+      --negro-tinta: #211f20;
+      --gris-topo: #b9aaa7;
+      --malva: #a47b92;
+      --malva-claro: #b690a5;
+
+      /* Color de fondo del logo (tomado de la imagen) para que no se note el rectángulo */
+      --fondo-logo: #ede5d8;
+
+      /* Fuente: si el equipo tiene Gill Sans MT Condensed la usa; si no, Pathway Gothic One */
+      --fuente: 'Gill Sans MT Condensed', 'Gill Sans Condensed', 'Pathway Gothic One', 'Arial Narrow', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--fuente);
+      font-weight: 400;
+    }
+
+    /* ===== ENCABEZADO (logo centrado) ===== */
+    .caja1 {
+      background-color: var(--fondo-logo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+      /* antes: 30px 20px */
+    }
+
+    .encabezado-logo {
+      display: block;
+      height: 220px;
+      /* antes: 340px */
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    /* ===== COLUMNAS ===== */
+    .caja2 {
+      background-color: var(--gris-topo);
+      padding-top: 40px;
+      padding-bottom: 40px;
+      padding-left: 0;
+      /* los botones quedan pegados al borde izquierdo */
+    }
+
+    .caja3 {
+      background-color: var(--negro-tinta);
+      padding-top: 40px;
+      padding-bottom: 40px;
+    }
+
+    .caja4 {
+      background-color: var(--fondo-logo);
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .footer-nombre {
+      font-size: 2.2rem;
+      letter-spacing: 0.04em;
+      color: var(--negro-tinta);
+      margin: 0 0 4px 0;
+    }
+
+    .footer-texto {
+      font-size: 1.15rem;
+      letter-spacing: 0.08em;
+      color: var(--malva);
+      margin: 0;
+    }
+
+    /* Menú que se queda fijo mientras bajas por los PDFs */
+    .menu-lateral {
+      position: sticky;
+      top: 30px;
+    }
+
+    /* ===== PDFs ===== */
+    .bloque-pdf {
+      margin-bottom: 60px;
+      scroll-margin-top: 30px;
+    }
+
+    .bloque-pdf:last-child {
+      margin-bottom: 0;
+    }
+
+    .visor-pdf {
+      display: block;
+      width: 100%;
+      height: 600px;
+      border: 4px solid var(--crema);
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Solo se usan en celular */
+    .pdf-movil,
+    .pdf-enlace {
+      display: none;
+    }
+
+    .pdf-pagina {
+      display: block;
+      width: 100%;
+      height: auto;
+      background-color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .pdf-cargando {
+      color: var(--crema);
+      font-size: 1.2rem;
+      text-align: center;
+      padding: 40px 0;
+      margin: 0;
+    }
+
+    .pdf-enlace {
+      color: var(--crema);
+      font-size: 1.15rem;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    /* ===== BOTONES: planos a la izquierda, redondeados a la derecha ===== */
+    .btn-personal {
+      background-color: var(--malva);
+      border: 2px solid transparent;
+      border-radius: 0 999px 999px 0;
+      color: var(--negro-tinta);
+      text-align: left;
+      font-family: var(--fuente);
+      font-weight: 400;
+      font-size: 1.5rem;
+      letter-spacing: 0.03em;
+      padding: 0.6rem 1.5rem 0.6rem 1.25rem;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-personal:hover,
+    .btn-personal:focus {
+      background-color: var(--malva-claro);
+      border-color: transparent;
+      color: var(--negro-tinta);
+      transform: translateX(6px);
+    }
+
+    .btn-personal:focus-visible {
+      outline: 3px solid var(--negro-tinta);
+      outline-offset: 2px;
+    }
+
+    .btn-personal.activo,
+    .btn-personal.activo:hover,
+    .btn-personal.activo:focus {
+      background-color: var(--negro-tinta);
+      border-color: var(--negro-tinta);
+      color: var(--crema);
+      transform: none;
+    }
+
+    /* ===== CELULAR ===== */
+    @media (max-width: 767.98px) {
+      .caja1 {
+        padding: 0 10px;
+        /* antes: 20px 10px */
+      }
+
+      .encabezado-logo {
+        height: 150px;
+        /* antes: 220px */
+      }
+
+      /* El menú queda arriba y fijo mientras bajas */
+      .caja2 {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        padding: 12px 12px;
+      }
+
+      .menu-lateral {
+        position: static;
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
+        gap: 8px !important;
+      }
+
+      .btn-personal {
+        border-radius: 999px;
+        font-size: 1.2rem;
+        text-align: center;
+        padding: 6px 8px;
+      }
+
+      .btn-personal:hover,
+      .btn-personal:focus {
+        transform: none;
+      }
+
+      .caja3 {
+        padding-top: 20px;
+        padding-bottom: 20px;
+      }
+
+      .bloque-pdf {
+        margin-bottom: 40px;
+        scroll-margin-top: 90px;
+      }
+
+      .visor-pdf {
+        display: none;
+      }
+
+      .pdf-movil {
+        display: block;
+        min-height: 60vh;
+      }
+
+      .pdf-enlace {
+        display: block;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container-fluid">
+
+    <!-- ENCABEZADO -->
+    <div class="row">
+      <div class="col-12 caja1">
+        <!-- Cambia "img/logo.jpg" por la ruta y el nombre del archivo del logo -->
+        <img src="img" alt="Lamgg, diseñadora gráfica" class="encabezado-logo">
+      </div>
+    </div>
+
+    <!-- MENÚ + PDFs -->
+    <div class="row">
+      <div class="col-12 col-md-3 caja2">
+        <div class="menu-lateral d-grid gap-3" aria-label="Menú de documentos">
+          <button type="button" class="btn btn-personal activo" data-target="visor1">Brief</button>
+          <button type="button" class="btn btn-personal" data-target="visor2">Diseño de personaje</button>
+          <button type="button" class="btn btn-personal" data-target="visor3">Manual de marca</button>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-9 caja3">
+        <!-- Cada PDF: cambia la ruta en data-pdf, en el src del iframe y en el href del enlace, y el title del iframe -->
+        <div id="visor1" class="bloque-pdf" data-pdf="pdfs/documento1.pdf">
+          <iframe class="visor-pdf" src="pdfs/briefdediseñoweb.pdf" title="Documento 1"></iframe>
+          <div class="pdf-movil"></div>
+          <a class="pdf-enlace" href="pdfs/briefdediseñoweb.pdf" target="_blank" rel="noopener">Abrir en pantalla
+            completa</a>
+        </div>
+
+        <div id="visor2" class="bloque-pdf" data-pdf="pdfs/diseñodepersonaje.pdf">
+          <iframe class="visor-pdf" src="pdfs/diseñodepersonaje.pdf" title="Documento 2"></iframe>
+          <div class="pdf-movil"></div>
+          <a class="pdf-enlace" href="pdfs/diseñodepersonaje.pdf" target="_blank" rel="noopener">Abrir en pantalla
+            completa</a>
+        </div>
+
+        <div id="visor3" class="bloque-pdf" data-pdf="pdfs/documento3.pdf">
+          <iframe class="visor-pdf" src="pdfs/manualdemarca.pdf" title="Documento 3"></iframe>
+          <div class="pdf-movil"></div>
+          <a class="pdf-enlace" href="pdfs/manualdemarca.pdf" target="_blank" rel="noopener">Abrir en pantalla
+            completa</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="row">
+      <div class="col-12 caja4">
+        <p class="footer-nombre">Lamgg</p>
+        <p class="footer-texto">Diseñadora gráfica · © 2026</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+    crossorigin="anonymous"></script>
+
+  <!-- SCRIPT 1: botones y scroll (funciona en computador y celular) -->
+  <script>
+    const botones = document.querySelectorAll('.btn-personal');
+    const bloques = document.querySelectorAll('.bloque-pdf');
+    let bloqueado = false;
+
+    function marcarActivo(idVisor) {
+      botones.forEach(function (b) {
+        b.classList.toggle('activo', b.dataset.target === idVisor);
+      });
+    }
+
+    botones.forEach(function (boton) {
+      boton.addEventListener('click', function () {
+        const destino = document.getElementById(boton.dataset.target);
+        if (!destino) return;
+
+        marcarActivo(boton.dataset.target);
+
+        // En celular se descuenta la altura del menú fijo de arriba
+        const enCelular = window.matchMedia('(max-width: 767.98px)').matches;
+        const menu = document.querySelector('.caja2');
+        const descuento = enCelular ? menu.offsetHeight + 10 : 30;
+
+        const posicion = destino.getBoundingClientRect().top + window.pageYOffset - descuento;
+
+        bloqueado = true;
+        window.scrollTo({ top: posicion, behavior: 'smooth' });
+        setTimeout(function () { bloqueado = false; }, 1000);
+      });
+    });
+
+    // Al hacer scroll, el botón activo cambia según el PDF visible
+    const observador = new IntersectionObserver(function (entradas) {
+      if (bloqueado) return;
+      entradas.forEach(function (entrada) {
+        if (entrada.isIntersecting) {
+          marcarActivo(entrada.target.id);
+        }
+      });
+    }, { rootMargin: '-40% 0px -50% 0px' });
+
+    bloques.forEach(function (b) { observador.observe(b); });
+  </script>
+
+  <!-- SCRIPT 2: previsualización de PDFs en celular -->
+  <script>
+    (function () {
+      const esCelular = window.matchMedia('(max-width: 767.98px)').matches;
+      if (!esCelular) return;
+
+      const rutaPdfJs = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/legacy/build/';
+      const mensajeError = '<p class="pdf-cargando">No se pudo cargar la vista previa. Usa el enlace de abajo.</p>';
+      const listaBloques = document.querySelectorAll('.bloque-pdf');
+      const contenedores = document.querySelectorAll('.pdf-movil');
+
+      contenedores.forEach(function (c) {
+        c.innerHTML = '<p class="pdf-cargando">Cargando documento...</p>';
+      });
+
+      function canvasABlob(canvas) {
+        return new Promise(function (resolve) {
+          canvas.toBlob(resolve, 'image/jpeg', 0.88);
+        });
+      }
+
+      async function dibujarPdf(bloque) {
+        const contenedor = bloque.querySelector('.pdf-movil');
+
+        try {
+          const pdf = await pdfjsLib.getDocument(bloque.dataset.pdf).promise;
+          const ancho = contenedor.clientWidth;
+          const nitidez = Math.min(window.devicePixelRatio || 1, 2);
+
+          for (let i = 1; i <= pdf.numPages; i++) {
+            const pagina = await pdf.getPage(i);
+            const base = pagina.getViewport({ scale: 1 });
+            const vista = pagina.getViewport({ scale: (ancho / base.width) * nitidez });
+
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.floor(vista.width);
+            canvas.height = Math.floor(vista.height);
+
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            await pagina.render({ canvasContext: ctx, viewport: vista }).promise;
+
+            const blob = await canvasABlob(canvas);
+            canvas.width = 0;
+            canvas.height = 0;
+
+            if (i === 1) {
+              contenedor.innerHTML = '';
+              contenedor.style.minHeight = '0';
+            }
+
+            const img = document.createElement('img');
+            img.className = 'pdf-pagina';
+            img.alt = 'Página ' + i;
+            img.src = URL.createObjectURL(blob);
+            contenedor.appendChild(img);
+          }
+        } catch (error) {
+          contenedor.innerHTML = mensajeError;
+        }
+      }
+
+      const s = document.createElement('script');
+      s.src = rutaPdfJs + 'pdf.min.js';
+      s.onload = async function () {
+        if (!window.pdfjsLib) {
+          contenedores.forEach(function (c) { c.innerHTML = mensajeError; });
+          return;
+        }
+        pdfjsLib.GlobalWorkerOptions.workerSrc = rutaPdfJs + 'pdf.worker.min.js';
+        for (const bloque of listaBloques) {
+          await dibujarPdf(bloque);
+        }
+      };
+      s.onerror = function () {
+        contenedores.forEach(function (c) { c.innerHTML = mensajeError; });
+      };
+      document.head.appendChild(s);
+    })();
+  </script>
+</body>
+
+</html>
